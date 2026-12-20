@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'academics/dashboard.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/">Student Management System</a>
+    </header>
+    <main class="content">
+        <section class="portal-hero student">
+            <div>
+            <h1>Welcome, {{ student.full_name }}</h1>
+                <p>Student ID: {{ student.student_id }}</p>
+            </div>
+        </section>
+        <div class="page-panel">
+
+    <form method="post" action="{% url 'student_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Sign out</button>
+    </form>
+    <h2>My Published Grades</h2>
+    <div class="table-wrap">    <table>
+        <thead>
+            <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Quiz</th>
+                <th scope="col">Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in published_grades %}
+                <tr>
+                    <td>{{ grade.assessment.section }}</td>
+                    <td>{{ grade.assessment.title }}</td>
+                    <td>{{ grade.points }} / {{ grade.assessment.max_points }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No grades have been published yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>    </div>
+
+    <h2>My Attendance</h2>
+    <div class="table-wrap">    <table>
+        <thead>
+            <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Date</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendance_records %}
+                <tr>
+                    <td>{{ record.enrollment.section }}</td>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.get_status_display }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No attendance records yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>    </div>
+        </div>
+    </main>
+</body>
+</html>

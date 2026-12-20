@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ section }} | Teacher Portal</title>
+    <link rel="stylesheet" href="{% static 'academics/dashboard.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/">Student Management System</a>
+    </header>
+    <main class="content">
+        <div class="page-panel">
+    <p><a href="{% url 'teacher_dashboard' %}">Back to My Classes</a></p>
+    <h1>{{ section }}</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h2>Quizzes</h2>
+    <ul>
+        {% for assessment in section.assessment_set.all %}
+            <li>
+                <a href="{% url 'teacher_assessment' assessment.pk %}">
+                    {{ assessment.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No quizzes have been added for this class yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Record Attendance</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save attendance</button>
+    </form>
+
+    <h2>Enrolled Students</h2>
+    <div class="table-wrap">    <table>
+        <thead>
+            <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Full name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.student.student_id }}</td>
+                    <td>{{ enrollment.student.full_name }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="2">No students are enrolled in this class yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>    </div>
+        </div>
+    </main>
+</body>
+</html>

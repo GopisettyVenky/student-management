@@ -1,0 +1,11 @@
+.venv
+.git
+.env
+.env.*
+.django-secret-key
+__pycache__
+*.pyc
+db.sqlite3*
+records.json
+demo-grades.csv
+staticfiles

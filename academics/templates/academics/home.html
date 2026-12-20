@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{% static 'academics/dashboard.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/">Student Management System</a>
+    </header>
+    <main class="content">
+        <section class="portal-hero student">
+            <div>
+                <h1>Student Management System</h1>
+                <p>Choose your portal to get started.</p>
+            </div>
+        </section>
+        <nav class="portal-grid" aria-label="Portals">
+            <div class="portal-card">
+                <h2>Students</h2>
+                <p>See your published grades and attendance.</p>
+                <a class="button" href="{% url 'student_login' %}">Student sign in</a>
+            </div>
+            <div class="portal-card">
+                <h2>Teachers</h2>
+                <p>Manage your classes, attendance, and grades.</p>
+                <a class="button" href="{% url 'teacher_login' %}">Teacher sign in</a>
+            </div>
+            <div class="portal-card">
+                <h2>Staff</h2>
+                <p>Manage school records and review quiz results.</p>
+                <a class="button" href="{% url 'dashboard' %}">Staff dashboard</a>
+            </div>
+        </nav>
+    </main>
+</body>
+</html>

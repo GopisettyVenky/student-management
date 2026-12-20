@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{% static 'academics/dashboard.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/">Student Management System</a>
+    </header>
+    <main class="content">
+        <section class="portal-hero teacher">
+            <div>
+            <h1>Teacher Dashboard</h1>
+            </div>
+        </section>
+        <div class="page-panel">
+
+    <div class="portal-actions">
+        <a class="button" href="{% url 'teacher_upload_grades' %}">Import quiz grades</a>
+
+    <form method="post" action="{% url 'teacher_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Sign out</button>
+    </form>
+    </div>
+
+    <h2>My Classes</h2>
+    <ul class="class-list">
+        {% for section in sections %}
+            <li>
+                <a class="button button-secondary" href="{% url 'teacher_section' section.pk %}">{{ section }}</a>
+            </li>
+        {% empty %}
+            <li>No classes have been assigned to you yet.</li>
+        {% endfor %}
+    </ul>
+        </div>
+    </main>
+</body>
+</html>

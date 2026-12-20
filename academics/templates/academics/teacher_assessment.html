@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ assessment.title }} | Teacher Portal</title>
+    <link rel="stylesheet" href="{% static 'academics/dashboard.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="/">Student Management System</a>
+    </header>
+    <main class="content">
+        <div class="page-panel">
+    <p>
+        <a href="{% url 'teacher_section' assessment.section_id %}">
+            Back to {{ assessment.section }}
+        </a>
+    </p>
+    <h1>{{ assessment.title }}</h1>
+    <p>Maximum points: {{ assessment.max_points }}</p>
+
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <h2>Grade visibility</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% if assessment.published %}
+            <p>Published. Students can see their own scores.</p>
+            <button type="submit" name="action" value="unpublish">
+                Unpublish grades
+            </button>
+        {% else %}
+            <p>Unpublished. Scores are hidden from students.</p>
+            <button type="submit" name="action" value="publish">
+                Publish grades
+            </button>
+        {% endif %}
+    </form>
+
+    <h2>Enter a grade</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save grade</button>
+    </form>
+
+    <h2>Saved grades</h2>
+    <div class="table-wrap">    <table>
+        <thead>
+            <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+                <tr>
+                    <td>{{ grade.enrollment.student.full_name }}</td>
+                    <td>{{ grade.points }} / {{ assessment.max_points }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="2">No grades have been saved for this quiz yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>    </div>
+        </div>
+    </main>
+</body>
+</html>
