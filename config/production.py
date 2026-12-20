@@ -12,7 +12,11 @@ CSRF_TRUSTED_ORIGINS = [f"https://{domain}"] if domain else []
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
-DATABASES = {"default": dj_database_url.parse(os.environ["DATABASE_URL"])}
+DATABASES = {
+    "default": dj_database_url.parse(
+        os.environ.get("NEON_DATABASE_URL") or os.environ["DATABASE_URL"]
+    )
+}
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MIDDLEWARE = [
     *MIDDLEWARE[:1],
